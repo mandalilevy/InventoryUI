@@ -1,0 +1,51 @@
+<div class="container mt-4">
+    <h1>New Item Registration</h1>
+    <div>
+        <form>
+            <div class="form-group">
+                <label for="item_id">Item ID</label>
+                <input type="text" [(ngModel)]="itemID" [ngModelOptions]="{standalone:true}" class="form-control"
+                    id="item_id" name="itemID" placeholder="Enter Item ID">
+            </div>
+            <div class="form-group">
+                <label for="item_name">Item Name</label>
+                <input type="text" [(ngModel)]="itemName" [ngModelOptions]="{standalone:true}" class="form-control"
+                    id="item_name" name="itemName" placeholder="Enter Item Name">
+            </div>
+            <div class="form-group">
+                <label for="item_quantity">Quantity</label>
+                <input type="text" [(ngModel)]="itemQuantity" [ngModelOptions]="{standalone:true}" class="form-control"
+                    id="item_quantity" name="itemQuantity" placeholder="Enter Item Quantity">
+            </div>
+            <button class="btn btn-primary mt-4" type="submit" (click)="saveItem()">Add</button> &nbsp;
+            <button class="btn btn-warning mt-4" type="submit" (click)="UpdateRecords()">Update</button>
+        </form>
+    </div>
+
+    <div class="mt4">
+        <h1>All Items</h1>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Item ID</th>
+                    <th scope="col">Item Name</th>
+                    <th scope="col">Item Quantity</th>
+                    <th scope="col">Option</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of ItemArray">
+                    <td>{{item.itemID}}</td>
+                    <td>{{item.itemName}}</td>
+                    <td>{{item.itemQuantity}}</td>
+                    <td>
+                   <button type="button" class="btn btn-success" (click)="setUpdate(item)">Edit</button>
+                    <button type="button" class="btn btn-danger" (click)="setDelete(item)">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
